@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090909">
+<title>J.A.R.V.I.S.</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #090909;
+  color: #e8e8e8;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+header {
+  padding: 22px;
+  border-bottom: 1px solid #292929;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 21px;
+  letter-spacing: 4px;
+  color: #d5d5d5;
+}
+
+.status {
+  color: #a33;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 25px 18px;
+}
+
+.reactor {
+  width: 125px;
+  height: 125px;
+  border: 2px solid #8b1717;
+  border-radius: 50%;
+  margin: 35px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 25px #551010;
+}
+
+.reactor-inner {
+  width: 85px;
+  height: 85px;
+  border: 2px solid #bd2929;
+  border-radius: 50%;
+  background: radial-gradient(circle, #5d1111, #130909 70%);
+}
+
+h1 {
+  text-align: center;
+  font-weight: 400;
+  letter-spacing: 5px;
+  font-size: 25px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+#chat {
+  margin-top: 35px;
+  min-height: 220px;
+  padding: 15px;
+  border: 1px solid #292929;
+  border-radius: 12px;
+}
+
+.message {
+  margin-bottom: 15px;
+  line-height: 1.5;
+}
+
+.jarvis {
+  color: #bd5555;
+}
+
+footer {
+  margin-top: 18px;
+  display: flex;
+  gap: 8px;
+}
+
+input {
+  flex: 1;
+  min-width: 0;
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 8px;
+  padding: 14px;
+  color: white;
+  font-size: 15px;
+}
+
+button {
+  background: #701919;
+  border: 1px solid #a33;
+  color: white;
+  border-radius: 8px;
+  padding: 0 17px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">J.A.R.V.I.S.</div>
+  <div class="status">SYSTEM ONLINE</div>
+</header>
+
+<main>
+
+  <div class="reactor">
+    <div class="reactor-inner"></div>
+  </div>
+
+  <h1>GOOD EVENING</h1>
+  <p class="subtitle">JUST A RATHER VERY INTELLIGENT SYSTEM</p>
+
+  <section id="chat">
+    <div class="message jarvis">
+      Good evening. I am J.A.R.V.I.S.
+      How may I assist you?
+    </div>
+  </section>
+
+  <footer>
+    <input id="input" type="text"
+      placeholder="Speak or type a command...">
+    <button onclick="sendMessage()">SEND</button>
+  </footer>
+
+</main>
+<script>
+const input = document.getElementById("input");
+const chat = document.getElementById("chat");
+
+function addMessage(text, sender) {
+  const message = document.createElement("div");
+  message.className = "message " + sender;
+  message.textContent = text;
+  chat.appendChild(message);
+  chat.scrollTop = chat.scrollHeight;
+}
+
+function sendMessage() {
+  const text = input.value.trim();
+
+  if (!text) return;
+
+  addMessage(text, "user");
+  input.value = "";
+
+  respond(text);
+}
+
+function respond(text) {
+  const command = text.toLowerCase();
+
+  let reply = "I'm listening. My advanced AI connection has not been configured yet.";
+
+  if (command.includes("hello") || command.includes("hi")) {
+    reply = "Good evening. How may I assist you?";
+  } else if (command.includes("your name")) {
+    reply = "I am J.A.R.V.I.S. Just A Rather Very Intelligent System.";
+  } else if (command.includes("time")) {
+    reply = "The current time is " +
+      new Date().toLocaleTimeString();
+  } else if (command.includes("date")) {
+    reply = "Today is " +
+      new Date().toLocaleDateString();
+  } else if (command.includes("who are you")) {
+    reply = "I am your personal digital assistant, designed to help you.";
+  }
+
+  setTimeout(() => {
+    addMessage(reply, "jarvis");
+  }, 500);
+}
+
+input.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendMessage();
+});
+</script>
+
+</body>
+</html>
