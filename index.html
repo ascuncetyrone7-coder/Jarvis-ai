@@ -195,8 +195,9 @@ function respond(text) {
   }
 
   setTimeout(() => {
-    addMessage(reply, "jarvis");
-  }, 500);
+  addMessage(reply, "jarvis");
+  speak(reply);
+}, 500);
 }
 
 input.addEventListener("keydown", function(event) {
@@ -206,3 +207,5 @@ input.addEventListener("keydown", function(event) {
 
 </body>
 </html>
+<button onclick="startListening()">🎙️</button>
+<button onclick="sendMessage()">SEND</button>
